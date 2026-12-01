@@ -6,6 +6,7 @@ var loreIndex : int = 0
 var camera : Camera3D 
 var loreWindow : RichTextLabel
 var titleScreen : Label
+var tutorialText : Label 
 var loreTween : Tween
 var charSelect : bool = false
 var gameStart : bool = false
@@ -14,7 +15,9 @@ func _ready() -> void:
 	camera = $"../CharacterSelect/Camera3D"
 	$IntroMusic.play()
 	loreWindow = $RichTextLabel
-	titleScreen = $TitleScreen2d.get_child(0)
+	#titleScreen = $TitleScreen2d.get_child(0)
+	titleScreen = $TitleScreen2d/VBoxContainer/Label
+	tutorialText = $TitleScreen2d/VBoxContainer/Label2
 	#loreTween = create_tween()
 	updateLabel()
 
@@ -25,7 +28,9 @@ func _process(delta: float) -> void:
 		loreIndex = loreIndex+1
 		if loreIndex == lore.size():
 			loreWindow.visible = false
-			$"../CharacterSelect/TitleScreen2d/Label".visible = true
+			#$"../CharacterSelect/TitleScreen2d/Label".visible = true
+			titleScreen.visible = true
+			tutorialText.visible = true
 			introDone = true
 			$IntroMusic.stop()
 			$CharacterSelectMusic.play()
@@ -35,8 +40,9 @@ func _process(delta: float) -> void:
 		elif charSelect or introDone:
 			$"../CharacterSelect/".visible = false
 			$"../CharacterSelect/WorldEnvironment".queue_free()
-			$"../CharacterSelect/TitleScreen2d/Label".visible = false
-			
+			#$"../CharacterSelect/TitleScreen2d/Label".visible = false
+			titleScreen.visible = false
+			tutorialText.visible = false
 			$CharacterSelectMusic.stop()	
 			$"../CharacterSelect/Microphone".stop()
 			$"../CharacterSelect/Microphone".queue_free()

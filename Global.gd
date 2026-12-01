@@ -22,3 +22,5 @@ var revolveCamera : bool = false
 var winCondition : bool = true
 var preview : bool =  false
 var statScreen : bool = false
+var tutorial : bool = true
+var tutorialCamera : bool = true

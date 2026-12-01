@@ -18,12 +18,14 @@
 [ext_resource type="Texture2D" uid="uid://bxklwgk8mlag8" path="res://Images/starfruitman.png" id="16_dpsk5"]
 [ext_resource type="Texture2D" uid="uid://c6g8rtk676xx" path="res://Images/pineappleman.png" id="17_ytgvl"]
 [ext_resource type="Texture2D" uid="uid://5lrvk38grbl" path="res://Images/mangoman.png" id="18_rkad3"]
+[ext_resource type="PackedScene" uid="uid://d23pgh5x1jhus" path="res://Scenes/tutorial_button.tscn" id="19_hwjk5"]
+[ext_resource type="Texture2D" uid="uid://bbtpn86opyyav" path="res://Images/top button.png" id="20_hjc4h"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5h60i"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hwjk5"]
 resource_local_to_scene = true
 load_path = "res://.godot/imported/coconutman.png-98d90ddf5fb0b542dcbe26128fa3aac5.ctex"
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4kq3g"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hjc4h"]
 resource_local_to_scene = true
 load_path = "res://.godot/imported/limeman.png-886b27f653574468b75efdd6f8eea87a.ctex"
 
@@ -77,4 +79,12 @@ layout_mode = 2
 size_flags_vertical = 10
 offset_transform_enabled = true
 theme_override_constants/separation = 2
-characterTextures = Array[Texture2D]([ExtResource("5_4f6b3"), ExtResource("6_e8lmw"), ExtResource("7_hwjk5"), ExtResource("8_hjc4h"), ExtResource("9_a1t7e"), ExtResource("10_mylgh"), ExtResource("11_cbcw0"), ExtResource("12_fs6w2"), ExtResource("13_g1o2b"), ExtResource("14_ef8ag"), ExtResource("15_png3r"), ExtResource("16_dpsk5"), ExtResource("17_ytgvl"), ExtResource("18_rkad3"), SubResource("CompressedTexture2D_5h60i"), SubResource("CompressedTexture2D_4kq3g")])
+characterTextures = Array[Texture2D]([ExtResource("5_4f6b3"), ExtResource("6_e8lmw"), ExtResource("7_hwjk5"), ExtResource("8_hjc4h"), ExtResource("9_a1t7e"), ExtResource("10_mylgh"), ExtResource("11_cbcw0"), ExtResource("12_fs6w2"), ExtResource("13_g1o2b"), ExtResource("14_ef8ag"), ExtResource("15_png3r"), ExtResource("16_dpsk5"), ExtResource("17_ytgvl"), ExtResource("18_rkad3"), SubResource("CompressedTexture2D_hwjk5"), SubResource("CompressedTexture2D_hjc4h")])
+
+[node name="TutorialButton" parent="." unique_id=1369222083 instance=ExtResource("19_hwjk5")]
+direction = ExtResource("20_hjc4h")
+checkBool = "statScreen"
+condition = false
+anchor_preset = 0
+labelText = "Camera"
+confirmTutorial = "SwapCamera"

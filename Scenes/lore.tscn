@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bnrriuqjnuanc" path="res://Scripts/introduction.gd" id="1_oqjcs"]
 [ext_resource type="PackedScene" uid="uid://dobwqy1xnmaes" path="res://Scenes/title_screen_2d.tscn" id="2_e7hpk"]
 [ext_resource type="AudioStream" uid="uid://dueptwjur1abn" path="res://Audio/Intro loop guitar and jazz 1.mp3" id="3_21vvj"]
+[ext_resource type="PackedScene" uid="uid://d23pgh5x1jhus" path="res://Scenes/tutorial_button.tscn" id="4_04rm4"]
 
 [sub_resource type="Theme" id="Theme_oqjcs"]
 default_font_size = 44
@@ -46,7 +47,30 @@ vertical_alignment = 1
 
 [node name="TitleScreen2d" parent="." unique_id=2053449483 instance=ExtResource("2_e7hpk")]
 
+[node name="Label" parent="TitleScreen2d/VBoxContainer" parent_id_path=PackedInt32Array(2053449483, 491253518) index="1" unique_id=898577245]
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(3.080368e-06, 0.7678829, 0.46463114, 1)
+theme_override_colors/font_outline_color = Color(0, 0.9444065, 0.66958624, 1)
+theme_override_constants/outline_size = 13
+
+[node name="Label2" parent="TitleScreen2d/VBoxContainer" parent_id_path=PackedInt32Array(2053449483, 491253518) index="2" unique_id=1369482342]
+size_flags_vertical = 8
+theme_override_colors/font_outline_color = Color(0.30747864, 0.6948958, 0.99999946, 1)
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = -1
+theme_override_font_sizes/font_size = 30
+
+[node name="Arrows" parent="TitleScreen2d/VBoxContainer" parent_id_path=PackedInt32Array(2053449483, 491253518) index="3" unique_id=1632804735]
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
 [node name="CharacterSelectMusic" type="AudioStreamPlayer" parent="." unique_id=1128724966]
 stream = ExtResource("3_21vvj")
 bus = &"track2"
 parameters/looping = true
+
+[node name="TutorialButton" parent="." unique_id=1677225165 instance=ExtResource("4_04rm4")]
+checkBool = "gameStart"
+condition = false
+
+[editable path="TitleScreen2d"]

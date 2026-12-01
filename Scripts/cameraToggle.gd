@@ -15,6 +15,8 @@ extends Node3D
 @export var top : Camera3D 
 @export var birdsEye :Camera3D
 @onready var zoomin :Tween
+@onready var tutorialButton : PackedScene = preload("res://Scenes/tutorial_button.tscn")
+var instantiatedButton 
 @onready var progressMeter : Node3D = $Path3D2/track1/Camera3D/Progress_Meter
 @onready var players : Array = [$Path3D2/track1/PlayerHolder,$Path3D2/track2,$Path3D2/track3,$Path3D2/track4]
 var playerFollowInd : int = 1
@@ -57,21 +59,20 @@ func _process(delta: float) -> void:
 			cameraState.BIRDSEYE:
 				generateTween()
 				zoom(birdsEye,top)
-				
+				addTutorialButton()
 				currentCamera = cameraState.FOllOW
 				moveMeter(birdsEye,top)
 				
 			cameraState.FOllOW:
 				generateTween()
 				zoom(top,main)
-				
-				
+				removeTutorialButton()
 				currentCamera = cameraState.MAIN
 				moveMeter(top,main)
 				
 				
 			
-
+			
 func pauseMusic():
 	for instrument in music:
 		instrument.stop()
@@ -147,6 +148,17 @@ func moveMeter(from:Camera3D,to:Camera3D):
 		progressMeter.position.z = -1.391
 	
 
+func addTutorialButton():
+	instantiatedButton  = tutorialButton.instantiate()
+	instantiatedButton.labelText = "Target"
+	instantiatedButton.anchor_preset = Control.PRESET_TOP_RIGHT
+	instantiatedButton.direction = load("res://Images/down button.png")	
+	instantiatedButton.checkBool = "statScreen"
+	instantiatedButton.condition = false
 	
-		
+	
+	add_child(instantiatedButton)
+func removeTutorialButton():
+	if is_instance_valid(instantiatedButton):
+		instantiatedButton.queue_free()
 	

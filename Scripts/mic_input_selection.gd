@@ -4,11 +4,14 @@ var startToggle : bool = false
 var micArray : Array = []
 var micOptionpath = "res://Scenes/mic_button.tscn"
 @onready var micOptionButton : PackedScene = load(micOptionpath)
+@onready var tutorial: CheckButton = $Tutorial/CheckButton
+
 func _ready():
 	loadSave()
 	$HSlider.value_changed.connect(updateMinimum)
 	$HSlider2.value_changed.connect(difficultyUpdate)
 	$HSlider3.value_changed.connect(volumeMain)
+	tutorial.toggled.connect(tutorialUpdate)
 	for i in AudioServer.get_input_device_list():
 		createButton(i)
 		
@@ -21,6 +24,9 @@ func loadSave():
 		$HSlider3.value = SaveManager.data.volume
 	if SaveManager.data.mic:
 		assignMic(SaveManager.data.mic)
+	if SaveManager.data.get("tutorial") != null:
+		tutorialUpdate(SaveManager.data.tutorial)
+		
 		
 			
 func _process(delta: float) -> void:
@@ -34,7 +40,7 @@ func _process(delta: float) -> void:
 		if startToggle:
 			
 			grab_focus()
-			var defaultMic : OptionButton = get_child(7) 
+			var defaultMic : OptionButton = get_child(8) 
 			defaultMic.grab_focus()
 		else:
 			release_focus()
@@ -77,3 +83,11 @@ func assignMic(device:String):
 	#$"../..".visible = startToggle
 	#Global.startMenu = startToggle
 	release_focus()
+
+func tutorialUpdate(value:bool):
+	print(value, " tutorial toggle")
+	Global.tutorial = value
+	tutorial.button_pressed = value
+	SaveManager.data.tutorial = value
+	SaveManager.save_game()
+	

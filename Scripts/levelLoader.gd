@@ -37,9 +37,11 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("trackLeft"):
 			
 			swap(1)
+			Actions.startStat.emit()
 		
 		if Input.is_action_just_pressed("trackRight"):
 			swap(-1)
+			Actions.startStat.emit()
 	#if $Lore/StatScreen.isActive:	
 	if Global.statScreen:
 		if Input.is_action_just_pressed("previewTrack"):

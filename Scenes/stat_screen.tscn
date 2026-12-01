@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://5lrvk38grbl" path="res://Images/mangoman.png" id="16_mowbe"]
 [ext_resource type="Texture2D" uid="uid://dn5oj5kn16lgh" path="res://Images/coconutman.png" id="17_qo1js"]
 [ext_resource type="Texture2D" uid="uid://mfkmy6atjk38" path="res://Images/limeman.png" id="18_1wlu0"]
+[ext_resource type="PackedScene" uid="uid://d23pgh5x1jhus" path="res://Scenes/tutorial_button.tscn" id="20_rtr8w"]
+[ext_resource type="Texture2D" uid="uid://bdv5f6j4raj2f" path="res://Images/right button.png" id="21_gh16d"]
 
 [sub_resource type="Theme" id="Theme_fk1ks"]
 resource_local_to_scene = true
@@ -201,3 +203,16 @@ vertical_alignment = 1
 [node name="Complete" type="AudioStreamPlayer" parent="." unique_id=976621127]
 stream = ExtResource("3_2tryx")
 volume_db = -6.455
+
+[node name="TutorialButton" parent="." unique_id=1369222083 instance=ExtResource("20_rtr8w")]
+layout_mode = 2
+direction = ExtResource("21_gh16d")
+checkBool = "statScreen"
+labelText = "Preview"
+confirmTutorial = "previewTrack"
+
+[node name="TutorialButton2" parent="." unique_id=1498977237 instance=ExtResource("20_rtr8w")]
+layout_mode = 2
+checkBool = "statScreen"
+anchor_preset = 2
+labelText = "Continue"

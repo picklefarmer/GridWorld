@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dobwqy1xnmaes"]
 
+[ext_resource type="Script" uid="uid://dk8qepe1u8bgk" path="res://Scripts/characterSelectArrows.gd" id="1_4uxxc"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fk1ks"]
 bg_color = Color(0.16746086, 0.020104576, 0.27382907, 1)
 border_width_left = 24
@@ -14,28 +16,6 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [node name="TitleScreen2d" type="Node" unique_id=1642162364]
-
-[node name="Label" type="Label" parent="." unique_id=898577245]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -321.5
-offset_top = -322.5
-offset_right = 321.5
-offset_bottom = 51.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 6
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 129
-text = "Vitamen"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="EndScreen" type="RichTextLabel" parent="." unique_id=291964157]
 visible = false
@@ -59,3 +39,52 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_fk1ks")
 text = "Thanks for Playing"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=491253518]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="Timer" type="Timer" parent="VBoxContainer" unique_id=1127936489]
+wait_time = 0.25
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=898577245]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 129
+text = "Vitamen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1369482342]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.31162757, 0.5971033, 0.85346127, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 42
+text = "Use Mic to Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Arrows" type="Label" parent="VBoxContainer" unique_id=1632804735]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+theme_override_colors/font_outline_color = Color(0.23012006, 0.67954206, 1.92523e-07, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 129
+text = "←  →"
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("1_4uxxc")
