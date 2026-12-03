@@ -30,9 +30,9 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	if $"../Lore".introDone and !Global.gameStart and !Global.startMenu:
-		if Input.is_action_just_pressed("trackLeft"):
+		if Input.is_action_just_pressed("trackLeft") or Input.is_action_just_pressed("stickL"):
 			switchCharacter(-1)
-		if Input.is_action_just_pressed("trackRight"):
+		if Input.is_action_just_pressed("trackRight")or Input.is_action_just_pressed("stickR"):
 			switchCharacter(1)
 		
 func switchCharacter(direction:int):

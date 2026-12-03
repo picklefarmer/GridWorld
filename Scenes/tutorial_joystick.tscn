@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://fg4hieupfhw8"]
+
+[ext_resource type="Script" uid="uid://drgx2gdq8yeew" path="res://Scripts/tutorialJoystick.gd" id="1_5okjq"]
+[ext_resource type="Texture2D" uid="uid://djj0xd40xner6" path="res://Images/JoyStick0001.png" id="1_p7q7o"]
+[ext_resource type="Texture2D" uid="uid://cnqikh2hrekxw" path="res://Images/JoyStick0002.png" id="3_pe05t"]
+[ext_resource type="Texture2D" uid="uid://btwukvm80ax" path="res://Images/JoyStick0003.png" id="4_f8m6n"]
+[ext_resource type="Texture2D" uid="uid://bgbtw6ky1utaj" path="res://Images/JoyStick0004.png" id="5_eqtny"]
+
+[node name="TutorialJoystick" type="Control" unique_id=619765986]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_5okjq")
+joyArray = Array[Texture2D]([ExtResource("1_p7q7o"), ExtResource("3_pe05t"), ExtResource("4_f8m6n"), ExtResource("5_eqtny")])
+anchor_preset = 2
+
+[node name="container" type="VBoxContainer" parent="." unique_id=427689368]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 186.0
+
+[node name="joystick" type="TextureRect" parent="container" unique_id=1439285974]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_p7q7o")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="container" unique_id=2140191626]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0.9444065, 0.66958624, 1)
+theme_override_colors/font_outline_color = Color(0.23006889, 0.7403285, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 39
+text = "Left"
+
+[node name="Timer" type="Timer" parent="container" unique_id=1768637716]
+wait_time = 0.23500000000000001
+autostart = true

@@ -11,12 +11,15 @@
 [ext_resource type="PackedScene" uid="uid://cag3hbu5f3qpy" path="res://Scenes/Raceway 8.tscn" id="9_yoxs8"]
 [ext_resource type="PackedScene" uid="uid://b2eq88hf7tec1" path="res://Scenes/Raceway 9.tscn" id="10_7nk1p"]
 [ext_resource type="PackedScene" uid="uid://dd46vdb83ta8c" path="res://Scenes/raceway_10.tscn" id="11_17y55"]
+[ext_resource type="PackedScene" uid="uid://fg4hieupfhw8" path="res://Scenes/tutorial_joystick.tscn" id="12_av4or"]
 [ext_resource type="PackedScene" uid="uid://d23pgh5x1jhus" path="res://Scenes/tutorial_button.tscn" id="12_c37nn"]
 [ext_resource type="Texture2D" uid="uid://bdv5f6j4raj2f" path="res://Images/right button.png" id="13_av4or"]
 
 [node name="Flythrough" type="Node3D" unique_id=289637335]
 script = ExtResource("1_ekrhr")
 raceways = Array[PackedScene]([ExtResource("2_6brsb"), ExtResource("3_wtonv"), ExtResource("4_c37nn"), ExtResource("5_av4or"), ExtResource("6_u0na1"), ExtResource("7_axee8"), ExtResource("8_wpj2y"), ExtResource("9_yoxs8"), ExtResource("10_7nk1p"), ExtResource("11_17y55")])
+
+[node name="TutorialJoystick" parent="." unique_id=619765986 instance=ExtResource("12_av4or")]
 
 [node name="TutorialButton" parent="." unique_id=1369222083 instance=ExtResource("12_c37nn")]
 direction = ExtResource("13_av4or")

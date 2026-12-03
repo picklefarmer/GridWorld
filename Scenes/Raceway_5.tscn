@@ -366,7 +366,7 @@ curve = SubResource("Curve3D_oby42")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="ship2 patrol2" unique_id=706926250]
 process_mode = 3
-transform = Transform3D(-0.18074596, 0.00081515627, 0.983504, 0.0045084963, 0.9999644, -2.3934393e-07, -0.98349404, 0.00443419, -0.1807478, -71.99847, 9.843416e-07, 186.6596)
+transform = Transform3D(-0.18074596, 0.0008151562, 0.983504, 0.0045084963, 0.9999643, -2.3934393e-07, -0.98349404, 0.0044341898, -0.1807478, -71.99847, 9.843416e-07, 186.6596)
 progress = 448.82913
 use_model_front = true
 script = ExtResource("20_s87fk")

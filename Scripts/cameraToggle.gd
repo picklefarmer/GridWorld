@@ -15,9 +15,12 @@ extends Node3D
 @export var top : Camera3D 
 @export var birdsEye :Camera3D
 @onready var zoomin :Tween
+@onready var tutorialJoystick :PackedScene  = preload("res://Scenes/tutorial_joystick.tscn")
+var instantiateJoystick
 @onready var tutorialButton : PackedScene = preload("res://Scenes/tutorial_button.tscn")
 var instantiatedButton 
 @onready var progressMeter : Node3D = $Path3D2/track1/Camera3D/Progress_Meter
+@onready var cameraTutorial :Control = $Path3D2/track1/Camera3D/Progress_Meter/TutorialButton
 @onready var players : Array = [$Path3D2/track1/PlayerHolder,$Path3D2/track2,$Path3D2/track3,$Path3D2/track4]
 var playerFollowInd : int = 1
 enum cameraState {MAIN, BIRDSEYE,FOllOW}
@@ -50,7 +53,7 @@ func _process(delta: float) -> void:
 			cameraState.MAIN:
 				generateTween()
 				zoom(main,birdsEye)
-				
+				addTutorialJoystick()
 				currentCamera = cameraState.BIRDSEYE
 				
 				moveMeter(main,birdsEye)
@@ -59,6 +62,7 @@ func _process(delta: float) -> void:
 			cameraState.BIRDSEYE:
 				generateTween()
 				zoom(birdsEye,top)
+				removeTutorialJoystick()
 				addTutorialButton()
 				currentCamera = cameraState.FOllOW
 				moveMeter(birdsEye,top)
@@ -69,6 +73,7 @@ func _process(delta: float) -> void:
 				removeTutorialButton()
 				currentCamera = cameraState.MAIN
 				moveMeter(top,main)
+				cameraTutorial.visible = false
 				
 				
 			
@@ -129,7 +134,10 @@ func finishCameraBegin():
 	
 func followSwap():
 	var cameraOffset = top.transform
-	top.reparent(players[playerFollowInd])
+	if playerFollowInd == 0 :
+		top.reparent($Path3D2/track1)
+	else:
+		top.reparent(players[playerFollowInd])
 	top.transform = cameraOffset
 	print(top.get_parent(), "camera parent")
 	playerFollowInd = ((playerFollowInd+1)%4)
@@ -148,16 +156,28 @@ func moveMeter(from:Camera3D,to:Camera3D):
 		progressMeter.position.z = -1.391
 	
 
+
+func addTutorialJoystick():
+	instantiateJoystick = tutorialJoystick.instantiate()
+	instantiateJoystick.anchor_preset = Control.PRESET_TOP_LEFT
+	instantiateJoystick.checkBool = "statScreen"
+	instantiateJoystick.condition = false
+	add_child(instantiateJoystick)
+	
+func removeTutorialJoystick():
+	if is_instance_valid(instantiateJoystick):
+		instantiateJoystick.queue_free()
+		
 func addTutorialButton():
 	instantiatedButton  = tutorialButton.instantiate()
 	instantiatedButton.labelText = "Target"
-	instantiatedButton.anchor_preset = Control.PRESET_TOP_RIGHT
+	instantiatedButton.anchor_preset = Control.PRESET_TOP_LEFT
 	instantiatedButton.direction = load("res://Images/down button.png")	
 	instantiatedButton.checkBool = "statScreen"
 	instantiatedButton.condition = false
-	
-	
+	instantiatedButton.confirmTutorial =  "confirm"
 	add_child(instantiatedButton)
+	
 func removeTutorialButton():
 	if is_instance_valid(instantiatedButton):
 		instantiatedButton.queue_free()

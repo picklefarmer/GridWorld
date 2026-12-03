@@ -21,8 +21,8 @@ func _ready() -> void:
 		container.visible = false
 		return
 	$Timer.timeout.connect(toggle)
-	Actions.startStat.connect(checkStatVisible)
-	Actions.statComplete.connect(checkStatVisible)
+	#Actions.startStat.connect(checkStatVisible)
+	#Actions.statComplete.connect(checkStatVisible)
 	container.set_anchors_and_offsets_preset(anchor_preset,0,16)
 	label.text = labelText
 

@@ -63,7 +63,7 @@ curve = ExtResource("2_kerbq")
 debug_custom_color = Color(1, 0, 0, 1)
 
 [node name="track1" type="PathFollow3D" parent="Path3D2" unique_id=903517246]
-transform = Transform3D(-0.010735569, -0.008248437, -1.0003656, 0.01211719, 0.99973434, -0.008383551, 0.99975485, -0.012205514, -0.010640517, -0.41799816, -171.8219, 7.2712135)
+transform = Transform3D(-0.010735568, -0.008248435, -1.0003663, 0.012117189, 0.9997341, -0.008383557, 0.9997547, -0.012205511, -0.010640525, -0.41799816, -171.8219, 7.2712135)
 progress = 232.74117
 use_model_front = true
 script = ExtResource("3_pknt2")
@@ -100,7 +100,7 @@ script = ExtResource("19_a8j7u")
 target = NodePath("../PlayerHolder")
 
 [node name="track2" type="PathFollow3D" parent="Path3D2" unique_id=40535349]
-transform = Transform3D(-0.010735601, -0.008248417, -1.0003532, 0.012117227, 0.9997319, -0.008383447, 0.9997578, -0.012205484, -0.010640386, -0.41799816, -171.8219, 7.2712135)
+transform = Transform3D(-0.010735599, -0.008248415, -1.0003539, 0.012117226, 0.99973166, -0.008383453, 0.9997577, -0.0122054815, -0.010640393, -0.41799816, -171.8219, 7.2712135)
 progress = 232.74117
 use_model_front = true
 script = ExtResource("3_pknt2")
@@ -116,7 +116,7 @@ transform = Transform3D(-5.2154064e-08, -1.1641532e-10, 0.99999994, -2.2555469e-
 visible = false
 
 [node name="track3" type="PathFollow3D" parent="Path3D2" unique_id=1702470826]
-transform = Transform3D(-0.010735601, -0.008248417, -1.0003532, 0.012117227, 0.9997319, -0.008383447, 0.9997578, -0.012205484, -0.010640386, -0.41799816, -171.8219, 7.2712135)
+transform = Transform3D(-0.010735599, -0.008248415, -1.0003539, 0.012117226, 0.99973166, -0.008383453, 0.9997577, -0.0122054815, -0.010640393, -0.41799816, -171.8219, 7.2712135)
 progress = 232.74117
 use_model_front = true
 script = ExtResource("3_pknt2")
@@ -131,7 +131,7 @@ transform = Transform3D(-5.310934e-08, 0, 1, 0, 1, 0, -1.215, 0, -4.371139e-08, 
 visible = false
 
 [node name="track4" type="PathFollow3D" parent="Path3D2" unique_id=979988124]
-transform = Transform3D(-0.010735601, -0.008248417, -1.0003532, 0.012117227, 0.9997319, -0.008383447, 0.9997578, -0.012205484, -0.010640386, -0.41799816, -171.8219, 7.2712135)
+transform = Transform3D(-0.010735599, -0.008248415, -1.0003539, 0.012117226, 0.99973166, -0.008383453, 0.9997577, -0.0122054815, -0.010640393, -0.41799816, -171.8219, 7.2712135)
 progress = 232.74117
 use_model_front = true
 script = ExtResource("3_pknt2")
