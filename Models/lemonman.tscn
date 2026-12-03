@@ -5,14 +5,17 @@
 [ext_resource type="Script" uid="uid://8j3e1fcc5ih4" path="res://Scripts/boneMove.gd" id="2_5h6ky"]
 [ext_resource type="Script" uid="uid://0oruccicihmn" path="res://Scripts/mouth.gd" id="2_m0fpy"]
 [ext_resource type="Script" uid="uid://cd6ig180cvpii" path="res://Scripts/walk cycle.gd" id="4_ljf0i"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="6_y2jf7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_eiyr5"]
+radius = 2.0
 
 [node name="Lemonman" type="Node3D" unique_id=1507723498]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35714865, 0, 0)
 script = ExtResource("1_lkcn4")
 
 [node name="lemon" parent="." unique_id=604556061 instance=ExtResource("1_3g0mm")]
 
-[node name="Skeleton3D" parent="lemon/Armature" parent_id_path=PackedInt32Array(604556061, 1690358426) index="0" unique_id=543869899]
+[node name="Skeleton3D" parent="lemon/Armature" parent_id_path=PackedInt32Array(604556061, 923211236) index="0" unique_id=117531957]
 script = ExtResource("2_5h6ky")
 
 [node name="Body" type="SpringBoneSimulator3D" parent="lemon/Armature/Skeleton3D" index="1" unique_id=2103244473]
@@ -244,5 +247,11 @@ settings/0/enable_all_child_collisions = true
 settings/0/exclude_collision_count = 0
 script = ExtResource("4_ljf0i")
 multiplier = -150.0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1681198697]
+script = ExtResource("6_y2jf7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=877535525]
+shape = SubResource("SphereShape3D_eiyr5")
 
 [editable path="lemon"]

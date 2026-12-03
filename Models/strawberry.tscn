@@ -5,6 +5,10 @@
 [ext_resource type="Script" uid="uid://0oruccicihmn" path="res://Scripts/mouth.gd" id="2_e8kwr"]
 [ext_resource type="Script" uid="uid://8j3e1fcc5ih4" path="res://Scripts/boneMove.gd" id="2_xi6eh"]
 [ext_resource type="Script" uid="uid://cd6ig180cvpii" path="res://Scripts/walk cycle.gd" id="3_g37py"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="6_oc65r"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_j5mrp"]
+radius = 2.0
 
 [node name="Strawberryman" type="Node3D" unique_id=1848394695]
 script = ExtResource("1_m5ee3")
@@ -255,5 +259,11 @@ script = ExtResource("3_g37py")
 multiplier = -150.0
 bus = "track2"
 track = 2
+
+[node name="Area3D" type="Area3D" parent="." unique_id=518331670]
+script = ExtResource("6_oc65r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1815260774]
+shape = SubResource("SphereShape3D_j5mrp")
 
 [editable path="strawberry"]

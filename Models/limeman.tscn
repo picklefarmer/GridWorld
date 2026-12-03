@@ -5,13 +5,17 @@
 [ext_resource type="Script" uid="uid://cd6ig180cvpii" path="res://Scripts/walk cycle.gd" id="2_70lj8"]
 [ext_resource type="Script" uid="uid://8j3e1fcc5ih4" path="res://Scripts/boneMove.gd" id="3_l5r04"]
 [ext_resource type="Script" uid="uid://0oruccicihmn" path="res://Scripts/mouth.gd" id="4_lry8c"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="6_l5r04"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lry8c"]
+radius = 2.0
 
 [node name="Limeman" type="Node3D" unique_id=858740386]
 script = ExtResource("1_klws5")
 
 [node name="limeman" parent="." unique_id=1078324784 instance=ExtResource("1_e0on8")]
 
-[node name="Skeleton3D" parent="limeman/Armature" parent_id_path=PackedInt32Array(1078324784, 364837068) index="0" unique_id=894248151]
+[node name="Skeleton3D" parent="limeman/Armature" parent_id_path=PackedInt32Array(1078324784, 1427924494) index="0" unique_id=681984831]
 script = ExtResource("3_l5r04")
 multiplier = 2.0
 
@@ -254,5 +258,11 @@ settings/0/exclude_collision_count = 0
 script = ExtResource("2_70lj8")
 multiplier = 220.0
 isLeg = true
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1189395598]
+script = ExtResource("6_l5r04")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=704477329]
+shape = SubResource("SphereShape3D_lry8c")
 
 [editable path="limeman"]

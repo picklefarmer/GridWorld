@@ -33,3 +33,4 @@ signal characterStart
 signal characterSelectInput
 signal toggleWinLabel
 signal previewSpeed(value:float)
+signal finishLap(value:int)

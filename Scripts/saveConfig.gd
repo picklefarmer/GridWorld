@@ -6,3 +6,4 @@ extends Resource
 @export var volume : float = 0.6
 @export var mic : String = "Default"
 @export var tutorial : bool = true
+@export var PB: Array[Array]= [[],[],[],[],[],[],[],[],[],[],[]]

@@ -215,6 +215,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_77j3j")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_mow56"]
+size = Vector3(24.81, 1, 1)
+
 [node name="True Mobius" type="Node3D" unique_id=248817868 node_paths=PackedStringArray("top", "birdsEye")]
 script = ExtResource("1_fh4fj")
 outIn = 60.0
@@ -719,6 +722,14 @@ transform = Transform3D(0.1014148, 0.97717106, 0.18666461, -0.1874871, -0.165496
 
 [node name="Dragon4" parent="Background" unique_id=2121195863 instance=ExtResource("26_ppby4")]
 transform = Transform3D(0.6318782, 0.7287936, 0.26378548, -0.096124224, 0.41139862, -0.90636975, -0.7690813, 0.5473588, 0.33001006, -15.957916, -19.293468, -76.74232)
+
+[node name="finishLine" type="StaticBody3D" parent="." unique_id=1633635353 groups=["finish"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.26664, 0, -68.44042)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="finishLine" unique_id=2055859735]
+transform = Transform3D(0.82485056, 0.3529742, -0.44162306, -0.4125291, 0.90991753, -0.043243833, 0.38657653, 0.21785206, 0.8961581, -7.8402166, -20.311876, 35.21071)
+shape = SubResource("BoxShape3D_mow56")
+debug_color = Color(0, 0.5950001, 0.7, 0.92941177)
 
 [editable path="raceway 4"]
 [editable path="birdsEye"]

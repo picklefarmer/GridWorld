@@ -53,6 +53,9 @@ ambient_light_color = Color(0.09922416, 0.3832445, 0.5481852, 1)
 ambient_light_sky_contribution = 0.31
 ambient_light_energy = 1.5
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_kqsb5"]
+size = Vector3(24.81, 1, 1)
+
 [node name="Raceway 9" type="Node3D" unique_id=424916225 node_paths=PackedStringArray("top", "birdsEye")]
 script = ExtResource("1_eo7v2")
 outIn = 60.0
@@ -211,6 +214,14 @@ transform = Transform3D(-15.521639, 0, -2.4576347, 0, 15.715, 0, 2.4576347, 0, -
 
 [node name="cloud2" parent="." unique_id=540295488 instance=ExtResource("18_55jsm")]
 transform = Transform3D(12.467109, 0, -19.191, 0, 22.885, 0, 19.191, 0, 12.467109, 20.503, -39.71138, -22.36)
+
+[node name="finishLine" type="StaticBody3D" parent="." unique_id=1780625807 groups=["finish"]]
+transform = Transform3D(0.59223944, -0.51607937, -0.6188008, -0.42134684, 0.45625123, -0.783774, 0.6868182, 0.7249116, 0.052761555, 11.939585, 15.208899, -71.80621)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="finishLine" unique_id=1592722787]
+transform = Transform3D(0.9993417, 0, -0.036278117, 0, 1, 0, 0.036278117, 0, 0.9993417, -5.161, 4.6118293, -1.8209517)
+shape = SubResource("BoxShape3D_kqsb5")
+debug_color = Color(0, 0.5950001, 0.7, 0.92941177)
 
 [editable path="raceway 9"]
 [editable path="birdsEye"]

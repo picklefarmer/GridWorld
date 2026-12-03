@@ -5,6 +5,10 @@
 [ext_resource type="Script" uid="uid://0oruccicihmn" path="res://Scripts/mouth.gd" id="2_spvp5"]
 [ext_resource type="Script" uid="uid://cd6ig180cvpii" path="res://Scripts/walk cycle.gd" id="3_68o0a"]
 [ext_resource type="Script" uid="uid://8j3e1fcc5ih4" path="res://Scripts/boneMove.gd" id="3_qibsc"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="6_b2ja6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6hx7w"]
+radius = 2.0
 
 [node name="Peachman" type="Node3D" unique_id=1887923755]
 script = ExtResource("1_qibsc")
@@ -260,5 +264,11 @@ settings/0/enable_all_child_collisions = true
 settings/0/exclude_collision_count = 0
 script = ExtResource("3_68o0a")
 multiplier = -50.0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=798981333]
+script = ExtResource("6_b2ja6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1385436996]
+shape = SubResource("SphereShape3D_6hx7w")
 
 [editable path="peach"]

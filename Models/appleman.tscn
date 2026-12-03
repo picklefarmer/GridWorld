@@ -5,13 +5,17 @@
 [ext_resource type="Script" uid="uid://0oruccicihmn" path="res://Scripts/mouth.gd" id="2_lfxht"]
 [ext_resource type="Script" uid="uid://8j3e1fcc5ih4" path="res://Scripts/boneMove.gd" id="2_qlfva"]
 [ext_resource type="Script" uid="uid://cd6ig180cvpii" path="res://Scripts/walk cycle.gd" id="3_vwgy3"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="6_w8sgs"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fk1ks"]
+radius = 2.0
 
 [node name="Appleman" type="Node3D" unique_id=4949676]
 script = ExtResource("1_4xpl1")
 
 [node name="apple" parent="." unique_id=1194533125 instance=ExtResource("1_u2y58")]
 
-[node name="Skeleton3D" parent="apple/Armature" parent_id_path=PackedInt32Array(1194533125, 840181036) index="0" unique_id=467360270]
+[node name="Skeleton3D" parent="apple/Armature" parent_id_path=PackedInt32Array(1194533125, 1727129060) index="0" unique_id=1318446398]
 script = ExtResource("2_qlfva")
 multiplier = 1.5
 
@@ -248,5 +252,11 @@ settings/0/enable_all_child_collisions = true
 settings/0/exclude_collision_count = 0
 script = ExtResource("3_vwgy3")
 multiplier = 125.0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1020391699]
+script = ExtResource("6_w8sgs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=24921077]
+shape = SubResource("SphereShape3D_fk1ks")
 
 [editable path="apple"]

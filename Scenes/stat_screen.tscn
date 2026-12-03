@@ -200,6 +200,13 @@ text = "Difficulty: 6"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="PB" type="Label" parent="DurationPanel/DurationContainer" unique_id=695281839]
+layout_mode = 2
+size_flags_vertical = 6
+text = "PB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Complete" type="AudioStreamPlayer" parent="." unique_id=976621127]
 stream = ExtResource("3_2tryx")
 volume_db = -6.455

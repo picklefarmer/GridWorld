@@ -5,6 +5,10 @@
 [ext_resource type="Script" uid="uid://0oruccicihmn" path="res://Scripts/mouth.gd" id="2_2ln0g"]
 [ext_resource type="Script" uid="uid://8j3e1fcc5ih4" path="res://Scripts/boneMove.gd" id="2_4u5tj"]
 [ext_resource type="Script" uid="uid://cd6ig180cvpii" path="res://Scripts/walk cycle.gd" id="2_oxfkj"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="6_mfy4d"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p5pjt"]
+radius = 2.0
 
 [node name="Mangoman" type="Node3D" unique_id=1614195463]
 script = ExtResource("1_irlq8")
@@ -250,5 +254,11 @@ settings/0/exclude_collision_count = 0
 script = ExtResource("2_oxfkj")
 multiplier = -250.0
 isLeg = true
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1288850615]
+script = ExtResource("6_mfy4d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=556480637]
+shape = SubResource("SphereShape3D_p5pjt")
 
 [editable path="mangoman"]

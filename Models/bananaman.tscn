@@ -5,13 +5,17 @@
 [ext_resource type="Script" uid="uid://8j3e1fcc5ih4" path="res://Scripts/boneMove.gd" id="2_k5hs8"]
 [ext_resource type="Script" uid="uid://0oruccicihmn" path="res://Scripts/mouth.gd" id="2_ktv2a"]
 [ext_resource type="Script" uid="uid://cd6ig180cvpii" path="res://Scripts/walk cycle.gd" id="4_4q6l0"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="6_tiey3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pnsab"]
+radius = 2.0
 
 [node name="Bananaman" type="Node3D" unique_id=602892636]
 script = ExtResource("1_ljknf")
 
 [node name="bananaman" parent="." unique_id=1986969318 instance=ExtResource("1_dcfrk")]
 
-[node name="Skeleton3D" parent="bananaman/Armature" parent_id_path=PackedInt32Array(1986969318, 66468382) index="0" unique_id=421669521]
+[node name="Skeleton3D" parent="bananaman/Armature" parent_id_path=PackedInt32Array(1986969318, 372279879) index="0" unique_id=968986617]
 bones/8/rotation = Quaternion(0.581919, 0, -1e-06, 0.675981)
 script = ExtResource("2_k5hs8")
 multiplier = 2.0
@@ -255,5 +259,11 @@ multiplier = 300.0
 isLeg = true
 bus = "track4"
 track = 4
+
+[node name="Area3D" type="Area3D" parent="." unique_id=721138936]
+script = ExtResource("6_tiey3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1794974531]
+shape = SubResource("SphereShape3D_pnsab")
 
 [editable path="bananaman"]

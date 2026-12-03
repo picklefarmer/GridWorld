@@ -5,6 +5,10 @@
 [ext_resource type="Script" uid="uid://8j3e1fcc5ih4" path="res://Scripts/boneMove.gd" id="3_bgugc"]
 [ext_resource type="Script" uid="uid://0oruccicihmn" path="res://Scripts/mouth.gd" id="4_0nvvi"]
 [ext_resource type="Script" uid="uid://cd6ig180cvpii" path="res://Scripts/walk cycle.gd" id="5_i1vpo"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="6_jvf1g"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dwqvn"]
+radius = 2.0
 
 [node name="Orangeman" type="Node3D" unique_id=549132479]
 script = ExtResource("1_ogt2l")
@@ -299,5 +303,11 @@ settings/0/joints/4/bone_name = "Bone_R.004"
 settings/0/joints/4/bone = 26
 settings/0/enable_all_child_collisions = true
 settings/0/exclude_collision_count = 0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=756283593]
+script = ExtResource("6_jvf1g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2108619100]
+shape = SubResource("SphereShape3D_dwqvn")
 
 [editable path="orange"]

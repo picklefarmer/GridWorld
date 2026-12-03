@@ -1,6 +1,27 @@
 extends Node
 
+func _ready() -> void:
+	if SaveManager.data.PB:
+		#print(SaveManager.data.PB)
+		PB = SaveManager.data.PB
+		
+	else:
+		initPB()
+		
 
+
+
+func initPB():
+	var difficultyIdx: int = 0
+	
+	while difficultyIdx < 10:
+		if PB[difficultyIdx].is_empty():
+			PB[difficultyIdx].resize(10)
+			difficultyIdx += 1
+	SaveManager.data.PB = PB
+	SaveManager.save_game()
+	
+	
 var globalPlayerIndex :int = 9
 var carryCharacter: int = 9
 var globalRacewayIndex : int = 0
@@ -24,3 +45,6 @@ var preview : bool =  false
 var statScreen : bool = false
 var tutorial : bool = true
 var tutorialCamera : bool = true
+var PB : Array[Array] = [[],[],[],[],[],[],[],[],[],[],[]] 
+
+	

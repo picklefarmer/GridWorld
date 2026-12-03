@@ -51,6 +51,9 @@ ambient_light_color = Color(0.09922416, 0.3832445, 0.5481852, 1)
 ambient_light_sky_contribution = 0.31
 ambient_light_energy = 1.5
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_kg83m"]
+size = Vector3(24.81, 1, 1)
+
 [node name="Raceway 6" type="Node3D" unique_id=660056602 node_paths=PackedStringArray("top", "birdsEye")]
 script = ExtResource("1_qbfiw")
 outIn = 60.0
@@ -59,7 +62,7 @@ inIn = 100.0
 inOut = 60.0
 progressMeterOut = -2.987
 trackMultiplier = 2.0
-micSpan = 50.0
+micSpan = 20.0
 top = NodePath("Path3D2/track1/followPlayer")
 birdsEye = NodePath("birdsEye/LR/Path3D/UD/BirdsEyeCamera")
 
@@ -71,7 +74,7 @@ curve = ExtResource("2_xg55g")
 debug_custom_color = Color(1, 0, 0, 1)
 
 [node name="track1" type="PathFollow3D" parent="Path3D2" unique_id=1076679970]
-transform = Transform3D(-0.09493773, -0.92052823, -0.37884837, 0.99472076, -0.10257588, 1.6393311e-06, -0.03886009, -0.37677523, 0.92559284, 19.517391, 98.3894, -1.6191597)
+transform = Transform3D(-0.094937705, -0.92052823, -0.37884837, 0.9947206, -0.10257588, 1.6393311e-06, -0.038860083, -0.37677523, 0.92559284, 19.517391, 98.3894, -1.6191597)
 use_model_front = true
 script = ExtResource("3_4npvc")
 trackNumber = 1
@@ -210,5 +213,13 @@ transform = Transform3D(-15.521639, 0, -2.4576335, 0, 15.715, 0, 2.4576335, 0, -
 
 [node name="cloud2" parent="." unique_id=1037589380 instance=ExtResource("17_u8886")]
 transform = Transform3D(12.46711, 0, -19.191, 0, 22.885, 0, 19.191, 0, 12.46711, 20.503, 41.599327, -22.36)
+
+[node name="finishLine" type="StaticBody3D" parent="." unique_id=552767679 groups=["finish"]]
+transform = Transform3D(-0.1367197, -0.8377755, 0.5286206, 0.9899816, -0.1345558, 0.042795144, 0.035276253, 0.52917564, 0.84777874, -6.00003, -37.260544, 6.756797)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="finishLine" unique_id=2098355894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.161, 4.821, 0.70908356)
+shape = SubResource("BoxShape3D_kg83m")
+debug_color = Color(0, 0.5950001, 0.7, 0.92941177)
 
 [editable path="birdsEye"]

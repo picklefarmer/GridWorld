@@ -177,6 +177,9 @@ func swap(direction:int):
 
 	
 	await Actions.statComplete
+	if is_instance_valid(flythroughInstantiated):
+		print("bug blasted")
+		await flythroughInstantiated.tree_exited
 	if direction == 0:
 		Actions.endGame.emit()
 		return

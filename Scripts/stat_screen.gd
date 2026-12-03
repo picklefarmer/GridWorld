@@ -7,8 +7,9 @@ func _ready() -> void:
 	Actions.winnerOrder.connect(displayWinners)
 	Actions.timeDisplay.connect(displayTime)
 	Actions.timeDisplay.connect(createTimes)
+	Actions.timeDisplay.connect(createPB)
 	Actions.difficulty.connect(setDifficulty)
-
+	setDifficulty(Global.difficulty)
 
 func _process(delta: float) -> void:
 	#if isActive and !Global.preview and Input.is_action_just_pressed("confirm"):
@@ -23,11 +24,14 @@ func _process(delta: float) -> void:
 		
 		
 func setDifficulty(value:int):
-	$DurationPanel/DurationContainer/Duration.text = "Difficulty: " + str(value)
+	$DurationPanel/DurationContainer/Duration.text = "Difficulty: " + str(value) 
 func displayTime(winnerTimes:Array):
 	print(Global.time , "Timer")
 	$TimePanel/TimeContainer/Time.text = "Time : " + Global.time
-
+func createPB(winnerTime:Array):
+	print("PB ",Global.PB[Global.difficulty-1][Global.globalRacewayIndex])
+	if Global.PB[Global.difficulty-1][Global.globalRacewayIndex]:
+		$DurationPanel/DurationContainer/PB.text = "Personal Best: " + str(Global.PB[Global.difficulty-1][Global.globalRacewayIndex])
 func createTimes(winnerTimes:Array):
 	clearTimes()
 	for time in winnerTimes:

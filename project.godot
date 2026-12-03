@@ -28,8 +28,8 @@ driver/enable_input=true
 [autoload]
 
 Actions="*uid://dbn5cww40x3ad"
-Global="*uid://boxxs1ymyn3fe"
 SaveManager="*uid://dl8o6sokvyxxf"
+Global="*uid://boxxs1ymyn3fe"
 
 [display]
 

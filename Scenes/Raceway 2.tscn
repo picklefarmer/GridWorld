@@ -56,6 +56,9 @@ ambient_light_color = Color(0, 0, 0.81960785, 1)
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_j3pel"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ntmv0"]
+size = Vector3(24.81, 1, 1)
+
 [node name="Raceway 2" type="Node3D" unique_id=1756663993 node_paths=PackedStringArray("top", "birdsEye")]
 script = ExtResource("1_7nbvk")
 outIn = 60.0
@@ -225,3 +228,11 @@ parameters/looping = true
 
 [node name="BirdsEye" type="Camera3D" parent="." unique_id=1924329885]
 transform = Transform3D(1, 0, 0, 0, -0.026922494, 0.9996376, 0, -0.9996376, -0.026922494, -16.048752, 140.89099, -17.139923)
+
+[node name="finishLine" type="StaticBody3D" parent="." unique_id=554267613 groups=["finish"]]
+transform = Transform3D(0.47836, 0.07088436, -0.8752982, -0.14658149, 0.98919857, 0, 0.86584383, 0.12830251, 0.48358345, -58.927696, 26.365847, -62.110928)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="finishLine" unique_id=2116009007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.161, 4.821, 2.0915985)
+shape = SubResource("BoxShape3D_ntmv0")
+debug_color = Color(0, 0.5950001, 0.7, 0.92941177)

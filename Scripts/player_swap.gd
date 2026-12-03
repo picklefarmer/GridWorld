@@ -35,6 +35,7 @@ func startingCharacter():
 	
 	Actions.syncLip.emit()
 	
+	newPlayer.track = 1
 	newPlayer.minimum = Global.minimum
 	newPlayer.runSpeed = player.runSpeed
 	newPlayer.transform = player.transform
@@ -54,6 +55,7 @@ func swap(direction:int):
 	playerInstantiated.set("active",true)
 	Actions.syncLip.emit()
 	
+	newPlayer.track = 1
 	newPlayer.minimum = Global.minimum
 	newPlayer.runSpeed = player.runSpeed
 	newPlayer.transform = player.transform

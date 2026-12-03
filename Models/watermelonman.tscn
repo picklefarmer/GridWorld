@@ -5,6 +5,10 @@
 [ext_resource type="Script" uid="uid://8j3e1fcc5ih4" path="res://Scripts/boneMove.gd" id="3_odr8r"]
 [ext_resource type="Script" uid="uid://0oruccicihmn" path="res://Scripts/mouth.gd" id="4_27bca"]
 [ext_resource type="Script" uid="uid://cd6ig180cvpii" path="res://Scripts/walk cycle.gd" id="4_odr8r"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="6_jwujw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_26iid"]
+radius = 2.0
 
 [node name="Watermelonman" type="Node3D" unique_id=52613899]
 script = ExtResource("1_j6bun")
@@ -188,5 +192,11 @@ settings/0/exclude_collision_count = 0
 script = ExtResource("4_odr8r")
 multiplier = -144.0
 isLeg = true
+
+[node name="Area3D" type="Area3D" parent="." unique_id=208718929]
+script = ExtResource("6_jwujw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1013839448]
+shape = SubResource("SphereShape3D_26iid")
 
 [editable path="watermelon"]
