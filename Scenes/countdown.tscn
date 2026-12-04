@@ -27,7 +27,7 @@ grow_vertical = 2
 theme_override_colors/font_outline_color = Color(1.1413007, 0.5816276, 1.4211367, 0.7490196)
 theme_override_constants/outline_size = 22
 theme_override_font_sizes/font_size = 260
-text = "3"
+text = "4"
 horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=465177278]

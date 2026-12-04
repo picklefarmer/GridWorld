@@ -35,6 +35,7 @@ func _ready() -> void:
 	#mic_input_index = AudioServer.get_bus_index("recording")
 	#mic_spectrum = AudioServer.get_bus_effect_instance(mic_input_index,0)
 	audioLatency = AudioServer.get_output_latency()
+	Actions.updateBPM.emit(bpm)
 	
 func _physics_process(delta: float) -> void:
 

@@ -2,8 +2,12 @@ extends Control
 var count : int = 3
 
 func _ready() -> void:
+	Actions.updateBPM.connect(setBpm)
 	countdownBegin()
 	
+	
+func setBpm(value:float):
+	$Timer.wait_time = 60.0 / value
 	
 func countdownBegin():
 	Global.countdown = true

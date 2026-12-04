@@ -35,3 +35,4 @@ signal toggleWinLabel
 signal previewSpeed(value:float)
 signal finishLap(value:int)
 signal updateMin(value:float)
+signal updateBPM(value:float)
