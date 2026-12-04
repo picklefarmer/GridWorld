@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://cwcgfrejfpcxo" path="res://Models/Parts/single_grape.tscn" id="6_8iv5a"]
 [ext_resource type="PackedScene" uid="uid://8r66627kkomc" path="res://Models/Parts/single_grape_eye.tscn" id="7_o54dl"]
 [ext_resource type="PackedScene" uid="uid://bmw00lcr8axyu" path="res://Models/Parts/single_grape_mouth.tscn" id="8_613kt"]
+[ext_resource type="Script" uid="uid://bfqh5v2xt4gr8" path="res://Scripts/finishLineAction.gd" id="9_dsh10"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gvgtj"]
+radius = 2.0
 
 [node name="Grapeman" type="Node3D" unique_id=2033235155]
 script = ExtResource("1_1erxo")
@@ -348,5 +352,11 @@ transform = Transform3D(-0.97029585, 0.24192186, -8.3880835e-08, 0.09581043, 0.3
 
 [node name="single_grape5" parent="grape/Armature/Skeleton3D/6 BACK4" unique_id=1581936612 instance=ExtResource("6_8iv5a")]
 transform = Transform3D(-0.97029585, 0.24192186, -8.388083e-08, 0.09581043, 0.38427502, 0.91823363, 0.22214083, 0.89095825, -0.39603913, 0.55083215, -0.09605932, -0.41785085)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=595220968]
+script = ExtResource("9_dsh10")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1329636825]
+shape = SubResource("SphereShape3D_gvgtj")
 
 [editable path="grape"]

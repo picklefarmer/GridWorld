@@ -21,7 +21,7 @@ func _ready() -> void:
 		container.visible = false
 		return
 	$Timer.timeout.connect(toggle)
-	#Actions.startStat.connect(checkStatVisible)
+	Actions.startStat.connect(checkStatVisible)
 	#Actions.statComplete.connect(checkStatVisible)
 	container.set_anchors_and_offsets_preset(anchor_preset,0,16)
 	label.text = labelText
@@ -41,9 +41,9 @@ func toggle():
 		$Timer.stop()
 		return		
 		
-	#if checkBool == "statScreen" and !statScreen:
-		#return
-	if Global.get(checkBool) == condition and tutorialToggle:
+	if checkBool == "statScreen" and !statScreen:
+		return
+	elif Global.get(checkBool) == condition and tutorialToggle:
 		
 		if blink:
 			button.texture = direction
