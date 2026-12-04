@@ -7,3 +7,4 @@ extends Resource
 @export var mic : String = "Default"
 @export var tutorial : bool = true
 @export var PB: Array[Array]= [[],[],[],[],[],[],[],[],[],[],[]]
+@export var minimum : float = 0.05

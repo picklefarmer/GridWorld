@@ -24,10 +24,13 @@ var runSpeed : float = 1.0
 var skeleton : Skeleton3D
 var canMove : bool = true
 func _ready() -> void:
+	
 	dance = owner.dance
 	if owner.track:
 		track = owner.track
 		bus = "track"+str(owner.track)
+	else:
+		Actions.updateMin.connect(updateMinimum)
 	#process_mode = Node.PROCESS_MODE_ALWAYS
 	Actions.syncLip.connect(rebus)
 	skeleton = get_parent() as Skeleton3D
@@ -74,7 +77,9 @@ func _physics_process(delta: float) -> void:
 		external_force = Vector3(0,0,0)
 		
 
-	
+func updateMinimum(value:float):
+	minimum = value
+		
 func rebus():
 	if owner.active:
 		track = 1

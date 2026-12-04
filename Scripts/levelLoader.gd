@@ -20,7 +20,7 @@ var oldWorldEnvironment : WorldEnvironment
 #var playerIndex : int = 0
 
 func _ready() -> void:
-	Global.minimum = minimum
+	minimum = Global.minimum
 	Actions.resetMic.connect(resetMicFunc)
 	Actions.changeLevel.connect(swap)
 	Actions.endGame.connect(endGame)

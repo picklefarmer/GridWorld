@@ -30,6 +30,7 @@ func _ready() -> void:
 	minimum = Global.minimum
 	Actions.floatMic.connect(beatBonus)
 	Actions.updateVol.connect(updateMag)
+	Actions.updateMin.connect(updateMinimum)
 	seconds_per_beat = 60.0 / bpm
 	#mic_input_index = AudioServer.get_bus_index("recording")
 	#mic_spectrum = AudioServer.get_bus_effect_instance(mic_input_index,0)
@@ -74,7 +75,8 @@ func _physics_process(delta: float) -> void:
 						#toggleHeld(offbeat,delta)
 					#else:
 						#toggleHeld(off,delta)
-
+func updateMinimum(value:float):
+	minimum = value
 func updateMag(volumeImp:float):
 	volumeMag = volumeImp
 	

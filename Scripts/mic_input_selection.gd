@@ -16,6 +16,9 @@ func _ready():
 		createButton(i)
 		
 func loadSave():
+	if SaveManager.data.minimum:
+		updateMinimum(SaveManager.data.minimum)
+		$HSlider.value = SaveManager.data.minimum
 	if SaveManager.data.difficulty:
 		difficultyUpdate(SaveManager.data.difficulty)
 		$HSlider2.value = SaveManager.data.difficulty
@@ -60,9 +63,13 @@ func difficultyUpdate(value:int):
 func updateMinimum(value:float):
 	$Label.text = "Mic Sensitivity: " + str(value)
 	
-	if $"../../../".get_child_count() == 4:
-		$"../../../".get_child(3).get_node("Track 2 streamer").minimum = value
+	#if $"../../../".get_child_count() == 4:
+		#$"../../../".get_child(3).get_node("Track 2 streamer").minimum = value
+	$HSlider.value = value
 	Global.minimum = value
+	Actions.updateMin.emit(value)
+	SaveManager.data.minimum = value
+	SaveManager.save_game()
 			
 func createButton(device:String):
 	

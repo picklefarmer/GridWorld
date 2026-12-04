@@ -17,7 +17,7 @@ var statScreen : bool = false
 var tutorialToggle : bool = true
 
 func _ready() -> void:
-	if !Global.tutorial:
+	if !Global.tutorial  or (!Global.tutorialCamera and confirmTutorial == "SwapCamera"):
 		container.visible = false
 		return
 	$Timer.timeout.connect(toggle)
@@ -28,7 +28,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if owner:
+		await owner.ready
 	if Input.is_action_just_pressed(confirmTutorial) and tutorialToggle:
+		if confirmTutorial == "SwapCamera":
+			Global.tutorialCamera = false
 		tutorialToggle = false
 		
 func checkStatVisible():
@@ -36,12 +40,13 @@ func checkStatVisible():
 	#$Timer.start()
 	
 func toggle():
-	if !Global.tutorial :
+	if !Global.tutorial:
 		container.visible = false
 		$Timer.stop()
 		return		
 		
-	if checkBool == "statScreen" and !statScreen:
+	if condition == true and checkBool == "statScreen" and !statScreen:
+		
 		return
 	elif Global.get(checkBool) == condition and tutorialToggle:
 		
