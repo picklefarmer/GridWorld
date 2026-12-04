@@ -4,13 +4,20 @@ extends Node
 const SAVE_PATH := "user://cfgGame.tres"
 var data: SaveData = SaveData.new()
 
-func _ready() -> void:
+func _ready():
 	loadCfg()
 	
-func save_game() -> void:
+func save_game():
 	var error := ResourceSaver.save(data, SAVE_PATH)
 	if error != OK:
 		push_error("Failed to save game: " + str(error))
+
+func deleteSave():
+	
+	var currentSave : SaveData = SaveData.new()
+	ResourceSaver.save(currentSave,SAVE_PATH)
+	
+	
 
 func loadCfg():
 	if not ResourceLoader.exists(SAVE_PATH):

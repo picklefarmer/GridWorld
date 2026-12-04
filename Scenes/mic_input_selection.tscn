@@ -13,6 +13,19 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_syq3v")
 
+[node name="MenuButton" type="MenuButton" parent="." unique_id=578572338]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 18
+text = "Reset Settings and Personal Best"
+item_count = 2
+popup/item_0/text = "Yes"
+popup/item_0/id = 0
+popup/item_1/text = "No"
+popup/item_1/id = 1
+
 [node name="Tutorial" type="Label" parent="." unique_id=1772886875]
 layout_mode = 2
 text = "Tutorial"

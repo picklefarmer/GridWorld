@@ -65,7 +65,7 @@ func resetMicFunc():
 
 func startGame():
 	var countdownBegin = countdown.instantiate()
-	Vitamen.remove_at(Global.globalPlayerIndex)
+	Vitamen.erase(Vitamen[Global.globalPlayerIndex])
 	add_child(startingTrack.instantiate())
 	currentRaceway = get_child(3)
 	currentRaceway.pauseMusic()
@@ -243,6 +243,7 @@ func racewayChange(direction:int):
 	currentRaceway.queue_free()
 	
 	currentRaceway = racewayInstance
+	Vitamen.erase(Vitamen[Global.globalPlayerIndex])
 	assignRandomCharacters(currentRaceway)
 	Global.loadedPlayers.insert(0,Global.playerName)
 	Actions.updatePreview.emit()

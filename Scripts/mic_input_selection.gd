@@ -5,15 +5,27 @@ var micArray : Array = []
 var micOptionpath = "res://Scenes/mic_button.tscn"
 @onready var micOptionButton : PackedScene = load(micOptionpath)
 @onready var tutorial: CheckButton = $Tutorial/CheckButton
-
+@onready var menu_button: MenuButton = $MenuButton
+var MenuOptionHover : bool = false
 func _ready():
 	loadSave()
 	$HSlider.value_changed.connect(updateMinimum)
 	$HSlider2.value_changed.connect(difficultyUpdate)
 	$HSlider3.value_changed.connect(volumeMain)
+	var resetSave := menu_button.get_popup()
+	resetSave.id_pressed.connect(saveReset)
 	tutorial.toggled.connect(tutorialUpdate)
 	for i in AudioServer.get_input_device_list():
 		createButton(i)
+		
+func saveReset(value:int):	
+	MenuOptionHover = true
+	if !value:
+		print("Delete Save")
+		SaveManager.deleteSave()
+		SaveManager.loadCfg()
+		Global.initPB()
+	MenuOptionHover = false
 		
 func loadSave():
 	if SaveManager.data.minimum:
@@ -34,7 +46,7 @@ func loadSave():
 			
 func _process(delta: float) -> void:
 	#if !$"../../../Lore/StatScreen".isActive and Input.is_action_just_pressed("startButton"):
-	if !Global.statScreen and Input.is_action_just_pressed("startButton"):
+	if !Global.statScreen and !MenuOptionHover and Input.is_action_just_pressed("startButton"):
 		startToggle = !startToggle
 		$"../..".visible = startToggle
 		
@@ -43,7 +55,7 @@ func _process(delta: float) -> void:
 		if startToggle:
 			
 			grab_focus()
-			var defaultMic : OptionButton = get_child(8) 
+			var defaultMic : OptionButton = get_child(9) 
 			defaultMic.grab_focus()
 		else:
 			release_focus()

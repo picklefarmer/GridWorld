@@ -1,7 +1,7 @@
 extends Node
 
 func _ready() -> void:
-	if SaveManager.data.PB:
+	if SaveManager.data.get("PB") and !SaveManager.data.PB[0].is_empty():
 		#print(SaveManager.data.PB)
 		PB = SaveManager.data.PB
 		
@@ -14,10 +14,10 @@ func _ready() -> void:
 func initPB():
 	var difficultyIdx: int = 0
 	
-	while difficultyIdx < 10:
-		if PB[difficultyIdx].is_empty():
-			PB[difficultyIdx].resize(10)
-			difficultyIdx += 1
+	while difficultyIdx < 11:
+		PB[difficultyIdx].resize(10)
+		difficultyIdx += 1
+		
 	SaveManager.data.PB = PB
 	SaveManager.save_game()
 	
