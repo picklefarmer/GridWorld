@@ -1,7 +1,8 @@
 extends Node3D
 class_name previewScript
 
-@onready var music : Array[AudioStreamPlayer] = [$Microphone,$"Track 2 streamer", $"Track 3 streamer", $"Track 4 streamer"]
+@onready var music : Array[AudioStreamPlayer] = [$"Track 2 streamer", $"Track 3 streamer", $"Track 4 streamer"]
+#@onready var music : Array[AudioStreamPlayer] = [$Microphone,$"Track 2 streamer", $"Track 3 streamer", $"Track 4 streamer"]
 @onready var players : Array[PathFollow3D] = [$Path3D2/track1,$Path3D2/track2,$Path3D2/track3,$Path3D2/track4]
 
 

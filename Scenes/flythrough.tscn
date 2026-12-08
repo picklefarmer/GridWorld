@@ -18,6 +18,7 @@
 [node name="Flythrough" type="Node3D" unique_id=289637335]
 script = ExtResource("1_ekrhr")
 raceways = Array[PackedScene]([ExtResource("2_6brsb"), ExtResource("3_wtonv"), ExtResource("4_c37nn"), ExtResource("5_av4or"), ExtResource("6_u0na1"), ExtResource("7_axee8"), ExtResource("8_wpj2y"), ExtResource("9_yoxs8"), ExtResource("10_7nk1p"), ExtResource("11_17y55")])
+trackNames = Array[String](["Tutorial", "Braid", "Faux Mobius", "Mobius Strip", "Celtic Station", "Spiral Sphere", "Vertical Loop", "Infinity", "Squiggle", "Sky Party"])
 
 [node name="TutorialJoystick" parent="." unique_id=619765986 instance=ExtResource("12_av4or")]
 
@@ -26,3 +27,19 @@ direction = ExtResource("13_av4or")
 checkBool = "preview"
 labelText = "Back"
 confirmTutorial = "previewTrack"
+
+[node name="Label" type="Label" parent="." unique_id=260878009]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0.5950001, 0.7, 0.92941177)
+theme_override_colors/font_outline_color = Color(0.008763647, 0.49749285, 0.99999994, 1)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 53
+text = "Track Name"
+horizontal_alignment = 1
+vertical_alignment = 2

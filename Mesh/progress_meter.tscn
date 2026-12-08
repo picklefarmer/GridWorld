@@ -82,9 +82,11 @@ theme_override_constants/separation = 2
 characterTextures = Array[Texture2D]([ExtResource("5_4f6b3"), ExtResource("6_e8lmw"), ExtResource("7_hwjk5"), ExtResource("8_hjc4h"), ExtResource("9_a1t7e"), ExtResource("10_mylgh"), ExtResource("11_cbcw0"), ExtResource("12_fs6w2"), ExtResource("13_g1o2b"), ExtResource("14_ef8ag"), ExtResource("15_png3r"), ExtResource("16_dpsk5"), ExtResource("17_ytgvl"), ExtResource("18_rkad3"), SubResource("CompressedTexture2D_hwjk5"), SubResource("CompressedTexture2D_hjc4h")])
 
 [node name="TutorialButton" parent="." unique_id=1369222083 instance=ExtResource("19_hwjk5")]
+process_mode = 3
 direction = ExtResource("20_hjc4h")
-checkBool = "statScreen"
+checkBool = "preview"
 condition = false
 anchor_preset = 1
 labelText = "Camera"
 confirmTutorial = "SwapCamera"
+previewScreen = true

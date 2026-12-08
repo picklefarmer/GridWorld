@@ -14,10 +14,11 @@ extends Control
 @export var confirmTutorial : String = "confirm"
 var blink : bool = false
 var statScreen : bool = false
+@export var previewScreen = false
 var tutorialToggle : bool = true
 
 func _ready() -> void:
-	if !Global.tutorial  or (!Global.tutorialCamera and confirmTutorial == "SwapCamera"):
+	if !Global.tutorial  or (!Global.tutorialCamera and confirmTutorial == "SwapCamera") :
 		container.visible = false
 		return
 	$Timer.timeout.connect(toggle)
@@ -28,11 +29,14 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if owner:
+	if owner and (checkBool == "statScreen"):
+		
 		await owner.ready
+	
 	if Input.is_action_just_pressed(confirmTutorial) and tutorialToggle:
 		if confirmTutorial == "SwapCamera":
 			Global.tutorialCamera = false
+		print(confirmTutorial,tutorialToggle, "confirm Toggle")
 		tutorialToggle = false
 		
 func checkStatVisible():
@@ -40,15 +44,16 @@ func checkStatVisible():
 	#$Timer.start()
 	
 func toggle():
-	if !Global.tutorial:
+	if !Global.tutorial :
 		container.visible = false
 		$Timer.stop()
 		return		
 		
-	if condition == true and checkBool == "statScreen" and !statScreen:
+	#if condition == true and checkBool == "statScreen" and !statScreen:
+		#
+		#return
 		
-		return
-	elif Global.get(checkBool) == condition and tutorialToggle:
+	if Global.get(checkBool) == condition and tutorialToggle:
 		
 		if blink:
 			button.texture = direction
@@ -57,5 +62,6 @@ func toggle():
 			
 		blink = !blink
 	else:
-		container.visible = !container.visible
+		print(" else statement")
+		container.visible = false
 		$Timer.stop()

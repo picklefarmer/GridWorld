@@ -21,6 +21,7 @@ wait_time = 0.275
 autostart = true
 
 [node name="Container" type="VBoxContainer" parent="." unique_id=1583989870]
+process_mode = 3
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0

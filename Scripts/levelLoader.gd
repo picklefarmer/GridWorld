@@ -46,6 +46,7 @@ func _process(delta: float) -> void:
 	if Global.statScreen:
 		if Input.is_action_just_pressed("previewTrack"):
 			if Global.globalRacewayIndex +1 < Raceways.size():
+				
 				flythrough()
 			
 		
@@ -203,6 +204,7 @@ func flythrough():
 		currentRaceway.remove_child(oldWorldEnvironment)
 		$Lore/StatScreen/Complete.stop()
 		Global.preview = true
+		Actions.previewOff.emit()
 		$Lore/StatScreen.visible = false
 		currentRaceway.visible = false
 		Actions.toggleWinLabel.emit()
@@ -217,6 +219,7 @@ func flythrough():
 			flythroughInstantiated.queue_free()
 		currentRaceway.visible = true
 		Actions.playProcess.emit()
+		Actions.previewOn.emit()
 		Actions.toggleWinLabel.emit()
 		currentRaceway.main.make_current()
 		currentRaceway.add_child(oldWorldEnvironment)

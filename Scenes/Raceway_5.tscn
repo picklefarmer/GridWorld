@@ -169,7 +169,7 @@ outOut = 90.0
 inIn = 80.0
 inOut = 60.0
 progressMeterOut = -0.807
-trackMultiplier = 2.0
+trackMultiplier = 3.0
 micSpan = 20.0
 proximityTracks = true
 top = NodePath("Path3D2/track1/followPlayer")
@@ -200,7 +200,6 @@ transform = Transform3D(0.048025902, 0.43089977, -0.9011387, 0, 0.9020136, 0.431
 use_model_front = true
 script = ExtResource("5_ww0kt")
 trackNumber = 1
-runSpeed = 1.5
 
 [node name="Camera3D" type="Camera3D" parent="Path3D2/track1" unique_id=1837238684]
 transform = Transform3D(0.98296, -0.020184483, 0.18378922, 0.014918897, 0.9995698, 0.029986072, -0.18424354, -0.026722807, 0.9824549, 2.6724625, 1.7760468, 15.713333)
@@ -222,7 +221,6 @@ PlayableCharacters = Array[PackedScene]([ExtResource("9_u3wwd"), ExtResource("9_
 
 [node name="Peachman" parent="Path3D2/track1/PlayerHolder" unique_id=1887923755 instance=ExtResource("8_nm0h3")]
 transform = Transform3D(0.99966985, 7.450581e-09, -0.025692385, 7.450581e-09, 1.0000004, 0, 0.025692455, 2.9802322e-08, 0.9996698, 1.1060009, 7.6293945e-06, 0.2539959)
-runSpeed = 1.25
 
 [node name="AudioListener3D" type="AudioListener3D" parent="Path3D2/track1" unique_id=2066441725]
 current = true
@@ -377,7 +375,7 @@ curve = SubResource("Curve3D_oby42")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="ship2 patrol2" unique_id=706926250]
 process_mode = 3
-transform = Transform3D(-0.18074596, 0.0008151559, 0.983504, 0.0045084963, 0.99996394, -2.3934393e-07, -0.98349404, 0.0044341884, -0.1807478, -71.99847, 9.843416e-07, 186.6596)
+transform = Transform3D(-0.18074596, 0.00081515586, 0.983504, 0.0045084963, 0.9999639, -2.3934393e-07, -0.98349404, 0.004434188, -0.1807478, -71.99847, 9.843416e-07, 186.6596)
 progress = 448.82913
 use_model_front = true
 script = ExtResource("20_s87fk")

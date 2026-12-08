@@ -52,7 +52,7 @@ ambient_light_sky_contribution = 0.31
 ambient_light_energy = 1.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v7bjd"]
-size = Vector3(17.93, 2.115, 2.765)
+size = Vector3(17.93, 2.115, 6.07)
 
 [node name="Raceway 10" type="Node3D" unique_id=2021777142 node_paths=PackedStringArray("top", "birdsEye")]
 script = ExtResource("1_26l6j")
@@ -73,8 +73,8 @@ curve = ExtResource("2_hkd8o")
 debug_custom_color = Color(1, 0, 0, 1)
 
 [node name="track1" type="PathFollow3D" parent="Path3D2" unique_id=106998745]
-transform = Transform3D(-0.67948294, 0.7335136, -0.011876478, 0.73146975, 0.6761413, -0.08758756, -0.05621071, -0.06819144, -0.99621195, 19.069723, -31.975483, 4.927646)
-progress = 1322.0394
+transform = Transform3D(-0.66493404, 0.7462179, -0.027828095, 0.74556625, 0.66551924, 0.031093217, 0.041714862, -7.2736766e-05, -0.9993056, 18.936066, -31.608673, -2.2213488)
+progress = 5.2864294
 use_model_front = true
 script = ExtResource("3_26l6j")
 trackNumber = 1
@@ -107,11 +107,11 @@ runSpeed = 2.0
 transform = Transform3D(0.7975493, -0.60325706, 9.49949e-08, -8.940697e-08, -5.9604645e-08, 1.0000731, -0.60318106, -0.79744875, -1.7881393e-07, -2.6275654, 78.18189, 17.725462)
 cull_mask = 1048573
 fov = 84.6
-near = 43.44
+near = 1.575
 
 [node name="track2" type="PathFollow3D" parent="Path3D2" unique_id=1044740307]
-transform = Transform3D(-0.67948884, 0.7335075, -0.011876329, 0.73147607, 0.6761357, -0.08758646, -0.0562112, -0.06819087, -0.9961995, 19.069723, -31.975483, 4.927646)
-progress = 1322.0394
+transform = Transform3D(-0.6649345, 0.7462142, -0.027826943, 0.74556684, 0.6655159, 0.031091927, 0.04171489, -7.27364e-05, -0.9992642, 18.936066, -31.608673, -2.2213488)
+progress = 5.2864294
 use_model_front = true
 script = ExtResource("3_26l6j")
 trackNumber = 2
@@ -126,8 +126,8 @@ transform = Transform3D(-5.310934e-08, 0, 1, 0, 1, 0, -1.215, 0, -4.371139e-08, 
 visible = false
 
 [node name="track3" type="PathFollow3D" parent="Path3D2" unique_id=518840703]
-transform = Transform3D(-0.67948884, 0.7335075, -0.011876329, 0.73147607, 0.6761357, -0.08758646, -0.0562112, -0.06819087, -0.9961995, 19.069723, -31.975483, 4.927646)
-progress = 1322.0394
+transform = Transform3D(-0.6649345, 0.7462142, -0.027826943, 0.74556684, 0.6655159, 0.031091927, 0.04171489, -7.27364e-05, -0.9992642, 18.936066, -31.608673, -2.2213488)
+progress = 5.2864294
 use_model_front = true
 script = ExtResource("3_26l6j")
 trackNumber = 3
@@ -143,8 +143,8 @@ transform = Transform3D(-5.310934e-08, 0, 1, 0, 1, 0, -1.215, 0, -4.371139e-08, 
 visible = false
 
 [node name="track4" type="PathFollow3D" parent="Path3D2" unique_id=412402230]
-transform = Transform3D(-0.67948884, 0.7335075, -0.011876329, 0.73147607, 0.6761357, -0.08758646, -0.0562112, -0.06819087, -0.9961995, 19.069723, -31.975483, 4.927646)
-progress = 1322.0394
+transform = Transform3D(-0.6649345, 0.7462142, -0.027826943, 0.74556684, 0.6655159, 0.031091927, 0.04171489, -7.27364e-05, -0.9992642, 18.936066, -31.608673, -2.2213488)
+progress = 5.2864294
 use_model_front = true
 script = ExtResource("3_26l6j")
 trackNumber = 4
@@ -152,7 +152,7 @@ runSpeed = 2.0
 
 [node name="Bananaman" parent="Path3D2/track4" unique_id=602892636 instance=ExtResource("8_pne3y")]
 transform = Transform3D(1, -3.7252903e-09, -1.4901161e-08, 1.8626451e-09, 0.99999994, -1.071021e-08, 0, -2.0954758e-09, 1.0000001, -2.673, 0, -0.043)
-minimum = 0.35
+minimum = 0.255
 runSpeed = 2.175
 
 [node name="trail" parent="Path3D2/track4" unique_id=1547621536 instance=ExtResource("21_0c711")]
@@ -213,6 +213,9 @@ transform = Transform3D(7.885, 0, 0, 0, 7.885, 0, 0, 0, 7.885, -8.163811, 102.72
 [node name="cloud3" parent="." unique_id=2017677446 instance=ExtResource("27_h45kk")]
 transform = Transform3D(-7.7963448, 0, -1.1790856, 0, 7.885, 0, 1.1790856, 0, -7.7963448, -8.163811, -68.41369, 0.04803276)
 
+[node name="BézierCircle" parent="cloud3" index="0" unique_id=865966869]
+layers = 2
+
 [node name="cloud4" parent="." unique_id=971095045 instance=ExtResource("27_h45kk")]
 transform = Transform3D(-21.881178, 0, -3.3092153, 0, 22.13, 0, 3.3092153, 0, -21.881178, 7.9626465, 43.236153, -8.76511)
 
@@ -220,8 +223,12 @@ transform = Transform3D(-21.881178, 0, -3.3092153, 0, 22.13, 0, 3.3092153, 0, -2
 transform = Transform3D(0.68474233, 0.72872657, -0.009253729, -0.7286599, 0.68480486, 0.0098472405, 0.013512944, -4.656613e-10, 0.9999087, 18.978788, 59.698837, 12.417433)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="finishLine" unique_id=1343546029]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.161, 5.3541813, 0.70908356)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.161, 5.3541813, -0.8554068)
 shape = SubResource("BoxShape3D_v7bjd")
 debug_color = Color(0, 0.5950001, 0.7, 0.92941177)
 
 [editable path="birdsEye"]
+[editable path="cloud"]
+[editable path="cloud2"]
+[editable path="cloud3"]
+[editable path="cloud4"]
