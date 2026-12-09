@@ -274,8 +274,9 @@ light_specular = 0.523
 
 [node name="FollowPlayer" type="Camera3D" parent="Path3D2/track1" unique_id=465332010]
 transform = Transform3D(0.8936559, -0.0011684299, 0.4492252, -0.4489655, -0.03381078, 0.8930514, 0.014139265, -0.9993436, -0.03072678, 35.397003, 103.67502, 10.035002)
+cull_mask = 1048567
 fov = 48.9
-near = 82.745
+near = 2.83
 
 [node name="PlayerHolder" type="Node3D" parent="Path3D2/track1" unique_id=1085270310]
 transform = Transform3D(1.0000001, 1.4901161e-08, 4.656613e-10, 0, 1.0000001, 3.7252903e-09, 0, 3.7252903e-09, 1, 0, 0, 0)

@@ -208,7 +208,7 @@ fov = 60.0
 
 [node name="Progress_Meter" parent="Path3D2/track1/Camera3D" unique_id=628590229 instance=ExtResource("8_xf1bp")]
 transform = Transform3D(1, 0, 0, 0, -4.371138e-08, -1.0000001, 0, 0.9999998, -4.3711392e-08, -0.73176163, -0.5784673, -1.3911748)
-lapCap = 0
+lapCap = 1
 
 [node name="OmniLight3D" type="AreaLight3D" parent="Path3D2/track1" unique_id=359317516]
 transform = Transform3D(1, 0, 0, 0, 0.7527585, -0.6582967, 0, 0.6582967, 0.7527585, 0.99999994, 3.258231, 4.6411386)
@@ -375,7 +375,7 @@ curve = SubResource("Curve3D_oby42")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="ship2 patrol2" unique_id=706926250]
 process_mode = 3
-transform = Transform3D(-0.18074596, 0.00081515586, 0.983504, 0.0045084963, 0.9999639, -2.3934393e-07, -0.98349404, 0.004434188, -0.1807478, -71.99847, 9.843416e-07, 186.6596)
+transform = Transform3D(-0.18074596, 0.0008151558, 0.983504, 0.0045084963, 0.9999638, -2.3934393e-07, -0.98349404, 0.004434188, -0.1807478, -71.99847, 9.843416e-07, 186.6596)
 progress = 448.82913
 use_model_front = true
 script = ExtResource("20_s87fk")

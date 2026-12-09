@@ -52,7 +52,7 @@ ambient_light_sky_contribution = 0.31
 ambient_light_energy = 1.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kg83m"]
-size = Vector3(24.81, 1, 1)
+size = Vector3(24.81, 4.035, 3.855)
 
 [node name="Raceway 6" type="Node3D" unique_id=660056602 node_paths=PackedStringArray("top", "birdsEye")]
 script = ExtResource("1_qbfiw")
@@ -74,7 +74,7 @@ curve = ExtResource("2_xg55g")
 debug_custom_color = Color(1, 0, 0, 1)
 
 [node name="track1" type="PathFollow3D" parent="Path3D2" unique_id=1076679970]
-transform = Transform3D(-0.094937705, -0.92052823, -0.37884837, 0.9947206, -0.10257588, 1.6393311e-06, -0.038860083, -0.37677523, 0.92559284, 19.517391, 98.3894, -1.6191597)
+transform = Transform3D(-0.094937705, -0.92052823, -0.37884837, 0.9947205, -0.10257588, 1.6393311e-06, -0.038860083, -0.37677523, 0.92559284, 19.517391, 98.3894, -1.6191597)
 use_model_front = true
 script = ExtResource("3_4npvc")
 trackNumber = 1
@@ -218,7 +218,7 @@ transform = Transform3D(12.46711, 0, -19.191, 0, 22.885, 0, 19.191, 0, 12.46711,
 transform = Transform3D(-0.1367197, -0.8377755, 0.5286206, 0.9899816, -0.1345558, 0.042795144, 0.035276253, 0.52917564, 0.84777874, -6.00003, -37.260544, 6.756797)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="finishLine" unique_id=2098355894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.161, 4.821, 0.70908356)
+transform = Transform3D(1, 0, 0, 0, 0.9933478, 0.11515267, 0, -0.11515267, 0.9933478, -5.161, 4.821, -1.3108039)
 shape = SubResource("BoxShape3D_kg83m")
 debug_color = Color(0, 0.5950001, 0.7, 0.92941177)
 

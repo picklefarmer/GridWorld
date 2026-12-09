@@ -14,8 +14,10 @@ func save_game():
 
 func deleteSave():
 	
-	var currentSave : SaveData = SaveData.new()
-	ResourceSaver.save(currentSave,SAVE_PATH)
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(SAVE_PATH)
+	var savedata = SaveData.new()
+	ResourceSaver.save(savedata,SAVE_PATH)
 	
 	
 
@@ -23,7 +25,7 @@ func loadCfg():
 	if not ResourceLoader.exists(SAVE_PATH):
 		data = SaveData.new()
 		return
-	var loaded_data := ResourceLoader.load(SAVE_PATH, "", ResourceLoader.CACHE_MODE_IGNORE)
+	var loaded_data := ResourceLoader.load(SAVE_PATH, "", ResourceLoader.CACHE_MODE_IGNORE).duplicate(true)
 	if loaded_data is SaveData:
 		data = loaded_data
 	else:

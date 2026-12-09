@@ -23,8 +23,10 @@ func saveReset(value:int):
 	if !value:
 		print("Delete Save")
 		SaveManager.deleteSave()
+		SaveManager.data._init()
 		SaveManager.loadCfg()
 		Global.initPB()
+		loadSave()
 	MenuOptionHover = false
 		
 func loadSave():
