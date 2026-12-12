@@ -1,8 +1,11 @@
 extends Control
 var count : int = 3
+@export var racewayNames: Array[String]
+
 
 func _ready() -> void:
 	Actions.updateBPM.connect(setBpm)
+	$RacewayName.text = racewayNames[Global.globalRacewayIndex]
 	countdownBegin()
 	
 	
